@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>StudyTube Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            display:flex;
+            background:#0f172a;
+            color:white;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+
+            background:#111827;
+
+            padding:30px 20px;
+
+            position:fixed;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+            margin-bottom:50px;
+        }
+
+        .menu a{
+            display:block;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:15px;
+
+            margin-top:15px;
+
+            border-radius:12px;
+
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            background:#2563eb;
+        }
+
+        /* MAIN */
+
+        .main{
+            margin-left:270px;
+            width:100%;
+            padding:40px;
+        }
+
+        .title{
+            font-size:40px;
+            margin-bottom:40px;
+        }
+
+        /* CARDS */
+
+        .cards{
+            display:flex;
+            gap:30px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            background:#1e293b;
+
+            width:260px;
+
+            padding:30px;
+
+            border-radius:20px;
+
+            box-shadow:0 0 20px rgba(0,0,0,0.4);
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card h2{
+            font-size:22px;
+            margin-bottom:20px;
+        }
+
+        .number{
+            font-size:45px;
+            font-weight:bold;
+            color:#38bdf8;
+        }
+
+        /* BIG BOX */
+
+        .big-box{
+            margin-top:40px;
+
+            background:#1e293b;
+
+            padding:30px;
+
+            border-radius:20px;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table th, table td{
+            padding:15px;
+            text-align:left;
+            border-bottom:1px solid #333;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">📚 StudyTube</div>
+
+    <div class="menu">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/upload">🎥 Upload Video</a>
+
+        <a href="/notes">📂 Upload Notes</a>
+
+        <a href="/ai">🤖 AI Solver</a>
+
+        <a href="/login">🔐 Login</a>
+
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="title">
+        🚀 Dashboard
+    </div>
+
+    <!-- STATS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>Total Videos</h2>
+
+            <div class="number">12</div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Total Notes</h2>
+
+            <div class="number">24</div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>AI Questions</h2>
+
+            <div class="number">103</div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Total Users</h2>
+
+            <div class="number">56</div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="big-box">
+
+        <h2>📊 Recent Activities</h2>
+
+        <table>
+
+            <tr>
+                <th>User</th>
+                <th>Activity</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Arav</td>
+                <td>Uploaded Science Video</td>
+                <td>✅ Success</td>
+            </tr>
+
+            <tr>
+                <td>Rahul</td>
+                <td>Uploaded Notes PDF</td>
+                <td>✅ Success</td>
+            </tr>
+
+            <tr>
+                <td>Priya</td>
+                <td>Used AI Solver</td>
+                <td>✅ Success</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html><h1>🚀 Dashboard Working</h1>

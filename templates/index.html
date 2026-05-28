@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>StudyTube</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        📚 StudyTube
+    </div>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/upload">Upload</a>
+
+        <a href="/notes">Notes</a>
+
+        <a href="/ai">AI</a>
+
+        <a href="/login">Login</a>
+
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+    <h1>
+        India's Biggest Study Platform 🚀
+    </h1>
+
+    <p>
+        Learn anything with videos,
+        AI help, notes and tests.
+    </p>
+
+    <!-- SEARCH BAR -->
+
+    <div class="search-container">
+
+        <input type="text"
+        class="search-input"
+        placeholder="🔎 Search Study Videos...">
+
+    </div>
+
+    <!-- HERO BUTTONS -->
+
+    <div class="hero-buttons">
+
+        <a href="/upload">
+
+            <button class="upload-btn">
+                🎥 Upload Video
+            </button>
+
+        </a>
+
+        <a href="/ai">
+
+            <button class="ai-btn">
+                🤖 Ask AI
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- MAIN CARDS -->
+
+<div class="container">
+
+    <!-- VIDEO CARD -->
+
+    <div class="card">
+
+        <div class="top-purple">
+
+            <div class="icon">🎥</div>
+
+            <h2>Study Videos</h2>
+
+        </div>
+
+        <div class="content">
+
+            <video controls>
+
+                <source src="{{ url_for('static',
+                filename='videos/' + video_name) }}"
+                type="video/mp4">
+
+            </video>
+
+            <button class="black-btn">
+                ▶ Watch Now
+            </button>
+
+            <button class="like-btn">
+                ❤️ Like
+            </button>
+
+            <button class="subscribe-btn">
+                🔔 Subscribe
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- AI CARD -->
+
+    <div class="card">
+
+        <div class="top-green">
+
+            <div class="icon">🤖</div>
+
+            <h2>AI Doubt Solver</h2>
+
+        </div>
+
+        <div class="content">
+
+            <p>
+                Ask doubts anytime using AI.
+            </p>
+
+            <a href="/ai">
+
+                <button class="black-btn">
+                    ✨ Open AI
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- NOTES CARD -->
+
+    <div class="card">
+
+        <div class="top-orange">
+
+            <div class="icon">📂</div>
+
+            <h2>Study Notes</h2>
+
+        </div>
+
+        <div class="content">
+
+            <p>
+                Upload and download PDFs.
+            </p>
+
+            <a href="/notes">
+
+                <button class="black-btn">
+                    ☁ Upload Notes
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
