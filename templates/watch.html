@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{{ video.title }}</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f8fafc;
+            color:#111827;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+            height:80px;
+            background:white;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 40px;
+            box-shadow:0 2px 15px rgba(0,0,0,0.08);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .search{
+            width:500px;
+            padding:15px 25px;
+            border-radius:50px;
+            border:1px solid #d1d5db;
+            font-size:16px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .search:focus{
+            border:1px solid #2563eb;
+            box-shadow:0 0 15px rgba(37,99,235,0.2);
+        }
+
+        /* MAIN */
+
+        .container{
+            display:flex;
+            gap:30px;
+            padding:35px;
+        }
+
+        .left{
+            flex:3;
+        }
+
+        .right{
+            flex:1;
+        }
+
+        /* VIDEO */
+
+        .video-box{
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        video{
+            width:100%;
+            background:black;
+        }
+
+        .video-content{
+            padding:25px;
+        }
+
+        .title{
+            font-size:34px;
+            font-weight:bold;
+            line-height:1.4;
+        }
+
+        /* CHANNEL */
+
+        .channel{
+            margin-top:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .channel-left{
+            display:flex;
+            align-items:center;
+            gap:18px;
+        }
+
+        .profile{
+            width:65px;
+            height:65px;
+            border-radius:50%;
+            background:linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+        }
+
+        .channel-name{
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .subs{
+            color:#6b7280;
+            margin-top:5px;
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+            margin-top:30px;
+            display:flex;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:16px 28px;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            font-size:17px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        /* LIKE */
+
+        .like-btn{
+            background:white;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .like-btn:hover{
+            transform:translateY(-3px);
+            background:#dbeafe;
+            box-shadow:0 0 25px rgba(37,99,235,0.3);
+        }
+
+        .like-btn:active{
+            background:#2563eb;
+            color:white;
+            box-shadow:0 0 35px #60a5fa;
+        }
+
+        /* SUBSCRIBE */
+
+        .sub-btn{
+            background:#ff0000;
+            color:white;
+            box-shadow:0 4px 15px rgba(255,0,0,0.3);
+        }
+
+        .sub-btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 0 30px rgba(255,0,0,0.5);
+        }
+
+        .sub-btn:active{
+            background:#dc2626;
+            box-shadow:0 0 40px red;
+        }
+
+        /* SHARE */
+
+        .share-btn{
+            background:white;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .share-btn:hover{
+            background:#f1f5f9;
+            transform:translateY(-3px);
+        }
+
+        /* DESCRIPTION */
+
+        .description{
+            margin-top:30px;
+            background:white;
+            padding:30px;
+            border-radius:25px;
+            line-height:1.9;
+            font-size:18px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        /* COMMENTS */
+
+        .comments{
+            margin-top:30px;
+            background:white;
+            padding:30px;
+            border-radius:25px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .comment-input{
+            margin-top:20px;
+            width:100%;
+            padding:18px;
+            border-radius:18px;
+            border:1px solid #d1d5db;
+            font-size:16px;
+            outline:none;
+        }
+
+        .comment-input:focus{
+            border:1px solid #2563eb;
+        }
+
+        /* SIDEBAR */
+
+        .recommend{
+            background:white;
+            border-radius:22px;
+            overflow:hidden;
+            margin-bottom:25px;
+            box-shadow:0 8px 25px rgba(0,0,0,0.06);
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        .recommend:hover{
+            transform:translateY(-5px);
+        }
+
+        .recommend video{
+            height:190px;
+            object-fit:cover;
+        }
+
+        .recommend-content{
+            padding:18px;
+        }
+
+        .recommend-title{
+            font-size:19px;
+            font-weight:bold;
+            line-height:1.5;
+        }
+
+        .recommend-info{
+            margin-top:8px;
+            color:#6b7280;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            ▶ StudyTube
+        </div>
+
+        <input
+            type="text"
+            placeholder="Search Study Videos..."
+            class="search"
+        >
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- LEFT -->
+
+        <div class="left">
+
+            <div class="video-box">
+
+                <video controls>
+
+                    <source
+                        src="{{ url_for('static', filename='uploads/' + video.filename) }}"
+                        type="video/mp4"
+                    >
+
+                </video>
+
+                <div class="video-content">
+
+                    <div class="title">
+                        {{ video.title }}
+                    </div>
+
+                    <!-- CHANNEL -->
+
+                    <div class="channel">
+
+                        <div class="channel-left">
+
+                            <div class="profile"></div>
+
+                            <div>
+
+                                <div class="channel-name">
+                                    StudyTube Official
+                                </div>
+
+                                <div class="subs">
+                                    2.1M Subscribers
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button class="btn sub-btn">
+                            ❤️ Subscribe
+                        </button>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="buttons">
+
+                        <button class="btn like-btn">
+                            👍 Like
+                        </button>
+
+                        <button class="btn share-btn">
+                            🔗 Share
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="description">
+
+                🚀 Welcome to StudyTube.
+
+                Learn coding, AI, editing,
+                science, business and technology
+                using premium educational videos.
+
+                <br><br>
+
+                🔥 New videos uploaded daily.
+
+            </div>
+
+            <!-- COMMENTS -->
+
+            <div class="comments">
+
+                <h2>
+                    💬 Comments
+                </h2>
+
+                <input
+                    type="text"
+                    placeholder="Add a comment..."
+                    class="comment-input"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="right">
+
+            <div class="recommend">
+
+                <video controls>
+
+                    <source
+                        src="{{ url_for('static', filename='uploads/' + video.filename) }}"
+                    >
+
+                </video>
+
+                <div class="recommend-content">
+
+                    <div class="recommend-title">
+                        🤖 AI Full Course For Beginners
+                    </div>
+
+                    <div class="recommend-info">
+                        1.2M views • 2 days ago
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="recommend">
+
+                <video controls>
+
+                    <source
+                        src="{{ url_for('static', filename='uploads/' + video.filename) }}"
+                    >
+
+                </video>
+
+                <div class="recommend-content">
+
+                    <div class="recommend-title">
+                        🚀 Learn Python In One Video
+                    </div>
+
+                    <div class="recommend-info">
+                        850K views • 1 week ago
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

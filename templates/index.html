@@ -1,152 +1,294 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 
     <title>StudyTube</title>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f8fafc;
+            color:#111827;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+            height:80px;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 40px;
+            box-shadow:0 2px 15px rgba(0,0,0,0.08);
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:34px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:#111827;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#2563eb;
+        }
+
+        .search-box{
+            width:450px;
+            padding:14px 24px;
+            border-radius:50px;
+            border:1px solid #d1d5db;
+            font-size:16px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .search-box:focus{
+            border:1px solid #2563eb;
+            box-shadow:0 0 15px rgba(37,99,235,0.2);
+        }
+
+        /* HERO */
+
+        .hero{
+            padding:80px 40px;
+            text-align:center;
+            background:linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+            color:white;
+        }
+
+        .hero h1{
+            font-size:65px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:24px;
+            margin-bottom:40px;
+            opacity:0.9;
+        }
+
+        .hero-buttons{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .hero-btn{
+            padding:18px 35px;
+            border:none;
+            border-radius:50px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .upload-btn{
+            background:white;
+            color:#2563eb;
+        }
+
+        .upload-btn:hover{
+            transform:translateY(-4px);
+            box-shadow:0 0 25px rgba(255,255,255,0.4);
+        }
+
+        .ai-btn{
+            background:black;
+            color:white;
+        }
+
+        .ai-btn:hover{
+            transform:translateY(-4px);
+        }
+
+        /* SECTION */
+
+        .section{
+            padding:50px 40px;
+        }
+
+        .section-title{
+            font-size:40px;
+            margin-bottom:35px;
+            font-weight:bold;
+        }
+
+        /* VIDEO GRID */
+
+        .video-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(340px,1fr));
+            gap:30px;
+        }
+
+        .video-card{
+            background:white;
+            border-radius:25px;
+            overflow:hidden;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+
+        .video-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .video-card video{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            background:black;
+        }
+
+        .video-content{
+            padding:22px;
+        }
+
+        .video-title{
+            font-size:24px;
+            font-weight:bold;
+            line-height:1.5;
+            margin-bottom:18px;
+        }
+
+        .video-info{
+            display:flex;
+            justify-content:space-between;
+            color:#6b7280;
+            margin-bottom:22px;
+        }
+
+        .watch-btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:15px;
+            background:#2563eb;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .watch-btn:hover{
+            background:#1d4ed8;
+            box-shadow:0 0 25px rgba(37,99,235,0.4);
+        }
+
+        /* EMPTY */
+
+        .empty{
+            background:white;
+            padding:60px;
+            text-align:center;
+            border-radius:25px;
+            font-size:24px;
+            color:#6b7280;
+            box-shadow:0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        /* FOOTER */
+
+        .footer{
+            margin-top:60px;
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:35px;
+            font-size:18px;
+        }
+
+    </style>
 
 </head>
+
 <body>
 
-<!-- NAVBAR -->
+    <!-- NAVBAR -->
 
-<header>
+    <div class="navbar">
 
-    <div class="logo">
-        📚 StudyTube
-    </div>
-
-    <nav>
-
-        <a href="/">Home</a>
-
-        <a href="/dashboard">Dashboard</a>
-
-        <a href="/upload">Upload</a>
-
-        <a href="/notes">Notes</a>
-
-        <a href="/ai">AI</a>
-
-        <a href="/login">Login</a>
-
-    </nav>
-
-</header>
-
-<!-- HERO SECTION -->
-
-<div class="hero">
-
-    <h1>
-        India's Biggest Study Platform 🚀
-    </h1>
-
-    <p>
-        Learn anything with videos,
-        AI help, notes and tests.
-    </p>
-
-    <!-- SEARCH BAR -->
-
-    <div class="search-container">
-
-        <input type="text"
-        class="search-input"
-        placeholder="🔎 Search Study Videos...">
-
-    </div>
-
-    <!-- HERO BUTTONS -->
-
-    <div class="hero-buttons">
-
-        <a href="/upload">
-
-            <button class="upload-btn">
-                🎥 Upload Video
-            </button>
-
-        </a>
-
-        <a href="/ai">
-
-            <button class="ai-btn">
-                🤖 Ask AI
-            </button>
-
-        </a>
-
-    </div>
-
-</div>
-
-<!-- MAIN CARDS -->
-
-<div class="container">
-
-    <!-- VIDEO CARD -->
-
-    <div class="card">
-
-        <div class="top-purple">
-
-            <div class="icon">🎥</div>
-
-            <h2>Study Videos</h2>
-
+        <div class="logo">
+            ▶ StudyTube
         </div>
 
-        <div class="content">
+        <input
+            type="text"
+            placeholder="Search Study Videos..."
+            class="search-box"
+        >
 
-            <video controls>
+        <div class="nav-links">
 
-                <source src="{{ url_for('static',
-                filename='videos/' + video_name) }}"
-                type="video/mp4">
+            <a href="/">Home</a>
 
-            </video>
+            <a href="/upload">Upload</a>
 
-            <button class="black-btn">
-                ▶ Watch Now
-            </button>
-
-            <button class="like-btn">
-                ❤️ Like
-            </button>
-
-            <button class="subscribe-btn">
-                🔔 Subscribe
-            </button>
+            <a href="/ai">AI</a>
 
         </div>
 
     </div>
 
-    <!-- AI CARD -->
+    <!-- HERO -->
 
-    <div class="card">
+    <div class="hero">
 
-        <div class="top-green">
+        <h1>
+            India's Biggest Study Platform 🚀
+        </h1>
 
-            <div class="icon">🤖</div>
+        <p>
+            Learn anything from Nursery to UPSC, CA, JEE and Coding.
+        </p>
 
-            <h2>AI Doubt Solver</h2>
+        <div class="hero-buttons">
 
-        </div>
+            <a href="/upload">
 
-        <div class="content">
+                <button class="hero-btn upload-btn">
+                    🎥 Upload Study Video
+                </button>
 
-            <p>
-                Ask doubts anytime using AI.
-            </p>
+            </a>
 
             <a href="/ai">
 
-                <button class="black-btn">
-                    ✨ Open AI
+                <button class="hero-btn ai-btn">
+                    🤖 Open AI
                 </button>
 
             </a>
@@ -155,37 +297,89 @@
 
     </div>
 
-    <!-- NOTES CARD -->
+    <!-- VIDEOS -->
 
-    <div class="card">
+    <div class="section">
 
-        <div class="top-orange">
+        <div class="section-title">
+            📚 Trending Study Videos
+        </div>
 
-            <div class="icon">📂</div>
+        {% if videos %}
 
-            <h2>Study Notes</h2>
+        <div class="video-grid">
+
+            {% for video in videos %}
+
+            <div class="video-card">
+
+                <video controls>
+
+                    <source
+                        src="{{ url_for('static', filename='uploads/' + video.filename) }}"
+                        type="video/mp4"
+                    >
+
+                </video>
+
+                <div class="video-content">
+
+                    <div class="video-title">
+                        {{ video.title }}
+                    </div>
+
+                    <div class="video-info">
+
+                        <span>
+                            👀 1.2M Views
+                        </span>
+
+                        <span>
+                            🔥 Trending
+                        </span>
+
+                    </div>
+
+                    <a href="/watch/{{ video.id }}">
+
+                        <button class="watch-btn">
+                            ▶ Watch Now
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
 
         </div>
 
-        <div class="content">
+        {% else %}
 
-            <p>
-                Upload and download PDFs.
-            </p>
+        <div class="empty">
 
-            <a href="/notes">
+            🚀 No Study Videos Yet
 
-                <button class="black-btn">
-                    ☁ Upload Notes
-                </button>
+            <br><br>
 
-            </a>
+            Upload your first educational video now.
 
         </div>
+
+        {% endif %}
 
     </div>
 
-</div>
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 StudyTube • Built By Arav 🚀
+
+    </div>
 
 </body>
+
 </html>

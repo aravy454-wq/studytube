@@ -1,81 +1,226 @@
-from flask import Flask, render_template, request
-import sqlite3
+from flask import Flask, render_template, request, redirect
+from flask_sqlalchemy import SQLAlchemy
 import os
+
+# =========================
+# FLASK APP
+# =========================
 
 app = Flask(__name__)
 
-# ================= FOLDERS =================
+# =========================
+# DATABASE
+# =========================
 
-UPLOAD_FOLDER = 'static/videos'
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///studytube.db'
+app.config['UPLOAD_FOLDER'] = 'static/uploads'
 
-video_name = ""
+db = SQLAlchemy(app)
 
-# ================= HOME PAGE =================
+# =========================
+# VIDEO MODEL
+# =========================
+
+class Video(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    title = db.Column(
+        db.String(200)
+    )
+
+    filename = db.Column(
+        db.String(200)
+    )
+
+# =========================
+# HOME PAGE
+# =========================
 
 @app.route('/')
 def home():
 
-    global video_name
+    videos = Video.query.all()
 
     return render_template(
         'index.html',
-        video_name=video_name
+        videos=videos
     )
 
-# ================= LOGIN PAGE =================
-
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-
-    if request.method == 'POST':
-
-        username = request.form['username']
-        password = request.form['password']
-
-        conn = sqlite3.connect('studytube.db')
-
-        cursor = conn.cursor()
-
-        cursor.execute(
-            "INSERT INTO users (username, password) VALUES (?, ?)",
-            (username, password)
-        )
-
-        conn.commit()
-        conn.close()
-
-        return "✅ User Saved Successfully"
-
-    return render_template('login.html')
-
-# ================= VIDEO UPLOAD =================
+# =========================
+# UPLOAD PAGE
+# =========================
 
 @app.route('/upload', methods=['GET', 'POST'])
 def upload():
 
-    global video_name
+    error = ""
 
     if request.method == 'POST':
 
-        video = request.files['video']
+        title = request.form['title'].lower()
 
-        if video:
+        file = request.files['video']
 
-            video_name = video.filename
+        # =========================
+        # STUDY KEYWORDS
+        # =========================
 
-            video.save(
-                os.path.join(
-                    app.config['UPLOAD_FOLDER'],
-                    video.filename
-                )
+        study_keywords = [
+
+            # SCHOOL
+
+            "nursery",
+            "kg",
+            "lkg",
+            "ukg",
+
+            "class 1",
+            "class 2",
+            "class 3",
+            "class 4",
+            "class 5",
+            "class 6",
+            "class 7",
+            "class 8",
+            "class 9",
+            "class 10",
+            "class 11",
+            "class 12",
+
+            "cbse",
+            "icse",
+            "ncert",
+
+            # SUBJECTS
+
+            "math",
+            "maths",
+            "science",
+            "physics",
+            "chemistry",
+            "biology",
+            "english",
+            "hindi",
+            "history",
+            "geography",
+            "sst",
+            "computer",
+            "coding",
+            "python",
+            "java",
+            "ai",
+            "education",
+            "lecture",
+            "study",
+
+            # COMPETITIVE EXAMS
+
+            "jee",
+            "neet",
+            "upsc",
+            "bpsc",
+            "ssc",
+            "bank",
+            "railway",
+            "nda",
+            "cds",
+            "cat",
+            "gate",
+            "clat",
+            "cuet",
+            "iit",
+
+            # COMMERCE
+
+            "ca",
+            "cs",
+            "cma",
+            "accountancy",
+            "economics",
+            "business studies",
+
+            # GOVT EXAMS
+
+            "up police",
+            "ssc cgl",
+            "ssc gd",
+            "airforce",
+            "navy",
+            "army",
+
+            # EXTRA
+
+            "competitive",
+            "exam",
+            "preparation",
+            "tutorial",
+            "course",
+            "training"
+
+        ]
+
+        # =========================
+        # CHECK STUDY VIDEO
+        # =========================
+
+        allowed = False
+
+        for word in study_keywords:
+
+            if word in title:
+                allowed = True
+
+        # =========================
+        # BLOCK NON STUDY VIDEOS
+        # =========================
+
+        if not allowed:
+
+            error = "❌ Only Study Videos Allowed"
+
+            return render_template(
+                'upload.html',
+                error=error
             )
 
-            return "🎥 Video Uploaded Successfully"
+        # =========================
+        # SAVE VIDEO
+        # =========================
 
-    return render_template('upload.html')
+        if file:
 
-# ================= AI PAGE =================
+            filename = file.filename
+
+            filepath = os.path.join(
+                app.config['UPLOAD_FOLDER'],
+                filename
+            )
+
+            file.save(filepath)
+
+            new_video = Video(
+                title=title,
+                filename=filename
+            )
+
+            db.session.add(new_video)
+
+            db.session.commit()
+
+            return redirect('/')
+
+    return render_template(
+        'upload.html',
+        error=error
+    )
+
+# =========================
+# AI PAGE
+# =========================
 
 @app.route('/ai', methods=['GET', 'POST'])
 def ai():
@@ -86,43 +231,55 @@ def ai():
 
         question = request.form['question']
 
-        answer = "AI Answer: " + question
+        answer = f"""
+
+You asked:
+
+{question}
+
+🤖 StudyTube AI is under development.
+
+Soon it will support:
+
+✅ Real AI Chat
+✅ Image Generation
+✅ Video Generation
+✅ Smart Study Assistant
+✅ Voice AI
+
+"""
 
     return render_template(
         'ai.html',
         answer=answer
     )
 
-# ================= NOTES PAGE =================
+# =========================
+# WATCH PAGE
+# =========================
 
-@app.route('/notes', methods=['GET', 'POST'])
-def notes():
+@app.route('/watch/<int:id>')
+def watch(id):
 
-    if request.method == 'POST':
+    video = Video.query.get(id)
 
-        pdf = request.files['pdf']
+    return render_template(
+        'watch.html',
+        video=video
+    )
 
-        if pdf:
+# =========================
+# CREATE DATABASE
+# =========================
 
-            pdf.save(
-                os.path.join(
-                    'static/notes',
-                    pdf.filename
-                )
-            )
+with app.app_context():
 
-            return "📂 Notes Uploaded Successfully"
+    db.create_all()
 
-    return render_template('notes.html')
-
-# ================= DASHBOARD PAGE =================
-
-@app.route('/dashboard')
-def dashboard():
-
-    return render_template('dashboard.html')
-
-# ================= RUN APP =================
+# =========================
+# RUN APP
+# =========================
 
 if __name__ == '__main__':
+
     app.run(debug=True)
